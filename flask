@@ -1,0 +1,116 @@
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+HTML_PAGE = """
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RD Finance</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f8;
+            margin: 0;
+        }
+        header {
+            background-color: #0f4c75;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            width: 260px;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .card img {
+            width: 100%;
+            height: 160px;
+            border-radius: 8px;
+        }
+        .card h3 {
+            color: #0f4c75;
+        }
+        .btn {
+            background-color: #0f4c75;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        footer {
+            background-color: #0f4c75;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>RD Finance</h1>
+    <p>Easy EMI | Fast Approval | Trusted Finance Partner</p>
+</header>
+
+<div class="container">
+    {% for p in products %}
+    <div class="card">
+        <img src="{{ p.image }}">
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.desc }}</p>
+        <p>✔ Low EMI<br>✔ Minimum Documents</p>
+        <button class="btn">Apply Now</button>
+    </div>
+    {% endfor %}
+</div>
+
+<footer>
+    <p>© 2025 RD Finance | Simple • Secure • Reliable</p>
+</footer>
+
+</body>
+</html>
+"""
+
+@app.route("/")
+def home():
+    products = [
+        {
+            "name": "Mobile Finance",
+            "desc": "Latest smartphones on easy EMI plans.",
+            "image": "https://via.placeholder.com/300x200?text=Mobile"
+        },
+        {
+            "name": "Laptop Finance",
+            "desc": "Student & business laptops with flexible EMI.",
+            "image": "https://via.placeholder.com/300x200?text=Laptop"
+        },
+        {
+            "name": "Bike Finance",
+            "desc": "Own your dream bike with low down payment.",
+            "image": "https://via.placeholder.com/300x200?text=Bike"
+        },
+        {
+            "name": "Car Finance",
+            "desc": "Affordable car loans with fast approval.",
+            "image": "https://via.placeholder.com/300x200?text=Car"
+        }
+    ]
+    return render_template_string(HTML_PAGE, products=products)
+
+if __name__ == "__main__":
+    app.run(debug=True)
